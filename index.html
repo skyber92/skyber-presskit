@@ -379,6 +379,16 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
 .sn-w::after{content:"DROP";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px dashed #777;padding-left:5px;font:400 .62rem/1 var(--mono);letter-spacing:.14em;color:#999;pointer-events:none}
 .sn-w:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.gl,.gl::before,.gl::after{animation:none}.mb-soon i{animation:none}}
+.mx{text-align:center}.mx .label{justify-content:center}.mx h2 .r{margin-inline:auto}.mx p{margin-inline:auto}
+.mx-sub{font:400 .95rem var(--mono,'Share Tech Mono',monospace);letter-spacing:.22em;text-transform:uppercase;color:var(--cy,#19e6ff);margin:-6px auto 22px}
+.scw{position:relative;max-width:640px;margin:0 auto;padding:12px;border-radius:16px;border:1px solid transparent;background:linear-gradient(#0a0a0c,#0a0a0c) padding-box,linear-gradient(120deg,#19e6ff,#ff2a1f) border-box;box-shadow:0 0 40px rgba(25,230,255,.15),0 0 60px rgba(255,42,31,.15)}
+.scw iframe{display:block;width:100%;border:0;border-radius:10px}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:34px;margin:2px 0 12px}
+.eq i{width:6px;border-radius:2px;background:linear-gradient(#19e6ff,#ff2a1f);height:20%;animation:eq 1.1s ease-in-out infinite}
+.eq i:nth-child(2n){animation-duration:.8s}.eq i:nth-child(3n){animation-duration:1.4s}.eq i:nth-child(4n){animation-delay:-.4s}.eq i:nth-child(5n){animation-delay:-.7s}
+@keyframes eq{50%{height:100%}}
+.mx-l{display:inline-block;margin-top:16px;font:400 .82rem var(--mono,'Share Tech Mono',monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid #555;padding-bottom:2px}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:50%}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -406,7 +416,7 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="label">Press kit 2026</div>
+      <div class="label">Press kit 2027</div>
       <p class="role">DJ and producer from Jharkhand, India. Founder and curator of Underground Republic.</p>
       <div class="cta">
         <a class="btn fill" href="#music"><svg><use href="#i-pl"/></svg>Listen now</a>
@@ -457,6 +467,17 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
   <div class="rels" id="rels"></div>
 </div></section>
 
+<section id="mix" class="mx" style="padding-top:0"><div class="wrap">
+  <div class="label">Latest mix</div>
+  <h2>Press <span class="r">play.</span></h2>
+  <p class="mx-sub">Sky Frequency Vol. 5</p>
+  <div class="scw">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <iframe title="SoundCloud player: Sky Frequency Vol. 5" width="100%" height="300" scrolling="no" frameborder="0" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/aakash-singh/sky-frequency-vol-5&color=%23e8261b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+  </div>
+  <a class="mx-l" href="https://soundcloud.com/aakash-singh/sky-frequency-vol-5" target="_blank" rel="noopener">Open on SoundCloud</a>
+</div></section>
+
 <section id="gallery" style="padding-top:0"><div class="wrap">
   <div class="label">Visuals</div>
   <h2>The man <span class="r">behind the decks.</span></h2>
@@ -504,6 +525,22 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
     <li class="sn" data-src="audio/snippets/your-eyes.mp3"><button class="sn-b" type="button" aria-label="Play snippet of Your Eyes" aria-pressed="false"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
       <div class="sn-n"><b>Your Eyes</b><small>Track 05 · pre-drop → drop</small></div><span class="sn-t">0:00 / 0:30</span>
       <div class="sn-w" role="slider" tabindex="0" aria-label="Seek Your Eyes snippet" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div></li>
+    </ul>
+  </div>
+
+  <div class="mb" id="singles">
+    <div class="mb-head"><div><p class="mb-k">Not on the album</p><h3 class="mb-t">Upcoming singles</h3><span class="mb-soon"><i></i>Coming soon</span></div></div>
+    <p class="mb-note">Three more on the way. Same format: 30 seconds of build, then the drop.</p>
+    <ul class="snp">
+    <li class="sn" data-src="audio/snippets/ill-take-you-high.mp3"><button class="sn-b" type="button" aria-label="Play snippet of I’ll Take You High" aria-pressed="false"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+      <div class="sn-n"><b>I’ll Take You High</b><small>Single · pre-drop → drop</small></div><span class="sn-t">0:00 / 0:30</span>
+      <div class="sn-w" role="slider" tabindex="0" aria-label="Seek I’ll Take You High snippet" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div></li>
+    <li class="sn" data-src="audio/snippets/going-crazy-like-psycho.mp3"><button class="sn-b" type="button" aria-label="Play snippet of Going Crazy Like Psycho" aria-pressed="false"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+      <div class="sn-n"><b>Going Crazy Like Psycho</b><small>Single · pre-drop → drop</small></div><span class="sn-t">0:00 / 0:30</span>
+      <div class="sn-w" role="slider" tabindex="0" aria-label="Seek Going Crazy Like Psycho snippet" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div></li>
+    <li class="sn" data-src="audio/snippets/losing-my-mind.mp3"><button class="sn-b" type="button" aria-label="Play snippet of Losing My Mind" aria-pressed="false"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+      <div class="sn-n"><b>Losing My Mind</b><small>Single · pre-drop → drop</small></div><span class="sn-t">0:00 / 0:30</span>
+      <div class="sn-w" role="slider" tabindex="0" aria-label="Seek Losing My Mind snippet" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div></li>
     </ul>
   </div>
 </div></section>
@@ -559,7 +596,7 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
 </div></section>
 </main>
 
-<footer class="wrap"><span>SKYBER, press kit 2026</span><span>Peaktime, melodic, hypnotic, acid, dark</span></footer>
+<footer class="wrap"><span>SKYBER, press kit 2027</span><span>Peaktime, melodic, hypnotic, acid, dark</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="x" type="button" aria-label="Close">&times;</button>
