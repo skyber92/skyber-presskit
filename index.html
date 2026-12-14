@@ -435,9 +435,25 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
 .bk .cta{display:flex;gap:12px;flex-wrap:wrap}.bk .btn{flex:1 1 220px;justify-content:center;padding:16px 22px;border-radius:10px;font-size:1rem}
 .bk .btn.fill{background:linear-gradient(100deg,#e8261b,#ff5a3d);box-shadow:0 8px 26px rgba(232,38,27,.35)}
 @media(max-width:560px){.bk{grid-template-columns:1fr}}
+
+/* Sauce ID */
+.sid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,60px);align-items:center;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--red);padding:clamp(22px,4vw,44px)}
+.sid h3{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.3em}
+.sid-list{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:8px;color:var(--soft)}
+.sid-list li{display:flex;gap:10px;align-items:baseline}
+.sid-list li::before{content:"";width:6px;height:6px;background:var(--red);border-radius:50%;flex:none;transform:translateY(-2px)}
+.sid .copy{max-width:420px;margin-top:14px}
+.sid-vis{position:relative;aspect-ratio:1;max-width:260px;width:100%;justify-self:center;display:grid;place-items:center}
+.sid-vis i{position:absolute;inset:calc(var(--k)*13%);border:2px solid var(--red);border-radius:50%;opacity:0;animation:sidp 2.8s ease-out infinite;animation-delay:calc(var(--k)*.6s)}
+@keyframes sidp{0%{transform:scale(.6);opacity:.85}100%{transform:scale(1.1);opacity:0}}
+.sid-face{position:relative;width:80%;height:auto;filter:drop-shadow(0 0 16px rgba(255,185,0,.45))}
+.sid-vis b{position:relative;width:36%;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--display,var(--hd));font-weight:900;font-size:clamp(1.1rem,3vw,1.7rem);letter-spacing:.06em}
+@media(max-width:900px){.sid{grid-template-columns:minmax(0,1fr)}.sid-vis{max-width:190px}}
+@media(prefers-reduced-motion:reduce){.sid-vis i{animation:none;opacity:.35}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><radialGradient id="sfg" cx=".5" cy=".36" r=".72"><stop offset="0" stop-color="#ffe44f"/><stop offset=".72" stop-color="#f6bc08"/><stop offset="1" stop-color="#e09a00"/></radialGradient></defs>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5.5 3-5.5 3z" fill="#fff"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#fa7e1e"/><stop offset=".7" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.5" cy="8.5" r=".9" fill="#fff"/></symbol>
   <symbol id="i-sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="M6.5 9.3c3.8-1.1 8.3-.7 11.4 1.2M7 12.5c3.2-.9 6.9-.6 9.6 1M7.6 15.4c2.6-.7 5.4-.4 7.6.9" fill="none" stroke="#06140b" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -446,6 +462,10 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
   <symbol id="i-wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25d366"/><path d="M8.2 7.6c.3-.5.8-.4 1 .1l.7 1.6c.1.3 0 .5-.2.8l-.5.6c.8 1.5 1.8 2.4 3.3 3.2l.6-.6c.3-.3.5-.3.8-.2l1.6.8c.4.2.5.6.2 1-.6.9-1.5 1.2-2.5.9-2.9-.9-5-3-5.9-5.6-.2-.8 0-1.8.9-2.6z" fill="#06210f"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-pl" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-sauce" viewBox="26 26 148 148"><circle cx="100" cy="100" r="70" fill="url(#sfg)" stroke="#120a06" stroke-width="3.6"/>
+<path d="M58 76L95 91M142 77L105 91" fill="none" stroke="#120a06" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="82" cy="107.5" rx="7.8" ry="14.5" fill="#120a06"/><ellipse cx="117" cy="108.5" rx="7.8" ry="14.5" fill="#120a06"/>
+<path d="M54 117Q100 163 146 117" fill="none" stroke="#120a06" stroke-width="6" stroke-linecap="round"/></symbol>
   <symbol id="i-dr" viewBox="0 0 24 24"><path d="M3 18l3-10h12l3 10z" fill="#0066da"/><path d="M6 8l3.5-5h5L18 8z" fill="#00ac47"/><path d="M9.5 3L3 18h5l6.5-15z" fill="#ffba00" opacity=".95"/></symbol>
 </svg>
 
@@ -453,7 +473,7 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
   <div class="wrap">
     <a class="brand" href="#top">SKY<i>BER</i></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#about">Biography</a><a href="#music">Decks</a><a href="#gallery">Visuals</a><a href="#live">Live</a><a href="#studio">Studio</a><a href="#ugr">UGR</a><a href="#rider">Rider</a><a class="book" href="#book">Book</a>
+      <a href="#about">Biography</a><a href="#music">Decks</a><a href="#gallery">Visuals</a><a href="#live">Live</a><a href="#studio">Studio</a><a href="#sauce">Sauce ID</a><a href="#ugr">UGR</a><a href="#rider">Rider</a><a class="book" href="#book">Book</a>
     </nav>
   </div>
 </header>
@@ -467,6 +487,7 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
       <div class="cta">
         <a class="btn fill" href="#music"><svg><use href="#i-pl"/></svg>Listen now</a>
         <a class="btn" href="#book">Book SKYBER</a>
+        <a class="btn" href="https://sauceid.app" target="_blank" rel="noopener"><svg><use href="#i-sauce"/></svg>Sauce ID</a>
         <a class="btn" href="https://drive.google.com/drive/folders/1Ef-zXvijQEX7oR425mZ85ntjPvYkRQG4?usp=share_link" target="_blank" rel="noopener"><svg><use href="#i-dl"/></svg>Press pack</a>
       </div>
     </div>
@@ -591,6 +612,28 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
   </div>
 </div></section>
 
+<section id="sauce" style="padding-top:0"><div class="wrap">
+  <div class="label">Built by SKYBER</div>
+  <h2>Know the <span class="r">sauce.</span></h2>
+  <div class="sid">
+    <div>
+      <h3>Sauce ID</h3>
+      <p>Hold your phone to the speaker. Get the track name, BPM and Camelot key in seconds. Made for DJs and producers, and it runs in your browser with nothing to install.</p>
+      <ul class="sid-list">
+        <li>Track name, BPM and key in one tap</li>
+        <li>A crate to save what you find</li>
+        <li>Pro tools for playlists and set planning</li>
+      </ul>
+      <div class="cta"><a class="btn fill" href="https://sauceid.app" target="_blank" rel="noopener"><svg><use href="#i-sauce"/></svg>Open sauceid.app</a></div>
+      <div class="copy"><div><small>Sauce ID</small><code>sauceid.app</code></div><button type="button" data-copy="https://sauceid.app">Copy</button></div>
+    </div>
+    <div class="sid-vis" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><svg class="sid-face" viewBox="8 8 184 184" role="img" aria-label="Sauce Check smiley"><polyline points="67.8,28.3 60.5,33.2 58.0,43.0 50.1,46.0 47.7,55.8 39.8,57.3 37.9,68.1 30.5,69.1 28.5,79.1 23.1,81.6 27.5,91.4 21.2,95.1 27.5,102.5 20.7,107.4 26.8,113.5 15.8,120.1 29.5,129.0 32.5,141.8 40.3,146.7 48.2,158.9 60.0,163.9 65.4,171.2 82.1,178.6 104.2,174.2" fill="none" stroke="#ffd34a" stroke-width="3" stroke-linejoin="round" opacity=".5" style="filter:blur(2px)"/><polyline points="67.8,28.3 60.5,33.2 58.0,43.0 50.1,46.0 47.7,55.8 39.8,57.3 37.9,68.1 30.5,69.1 28.5,79.1 23.1,81.6 27.5,91.4 21.2,95.1 27.5,102.5 20.7,107.4 26.8,113.5 15.8,120.1 29.5,129.0 32.5,141.8 40.3,146.7 48.2,158.9 60.0,163.9 65.4,171.2 82.1,178.6 104.2,174.2" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><circle cx="100" cy="100" r="70" fill="url(#sfg)" stroke="#120a06" stroke-width="3.6"/>
+<path d="M58 76L95 91M142 77L105 91" fill="none" stroke="#120a06" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="82" cy="107.5" rx="7.8" ry="14.5" fill="#120a06"/><ellipse cx="117" cy="108.5" rx="7.8" ry="14.5" fill="#120a06"/>
+<path d="M54 117Q100 163 146 117" fill="none" stroke="#120a06" stroke-width="6" stroke-linecap="round"/></svg></div>
+  </div>
+</div></section>
+
 <section id="ugr" style="padding-top:0"><div class="wrap ugr">
   <div class="portrait"><img src="img/ugr.jpg" width="941" height="1672" alt="SKYBER in a leather racing jacket in a red-lit alley under the UGR sign" loading="lazy"></div>
   <div>
@@ -642,7 +685,7 @@ h2 .r.gl{display:block;width:fit-content;background:linear-gradient(100deg,var(-
 </div></section>
 </main>
 
-<footer class="wrap"><span>SKYBER, press kit 2027</span><span>Peaktime, melodic, hypnotic, acid, dark</span></footer>
+<footer class="wrap"><span>SKYBER, press kit 2027</span><span>Peaktime, melodic, hypnotic, acid, dark</span><a href="https://sauceid.app" target="_blank" rel="noopener">sauceid.app</a></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="x" type="button" aria-label="Close">&times;</button>
@@ -673,6 +716,7 @@ const SOCIALS = [
  {n:"Spotify", h:"SKYBER", i:"i-sp", u:"https://open.spotify.com/artist/0F2YNV8eHx3d4tvTNrm3qv?si=wcPASPJoQo6hMA97eZTliQ"},
  {n:"SoundCloud", h:"Sky Frequency Vol. 5", i:"i-sc", u:MIX_URL},
  {n:"WhatsApp", h:"+91 95085 70640", i:"i-wa", u:"https://wa.me/919508570640"},
+ {n:"Sauce ID", h:"sauceid.app", i:"i-sauce", u:"https://sauceid.app"},
  {n:"Press pack", h:"Photos and assets on Drive", i:"i-dr", u:"https://drive.google.com/drive/folders/1Ef-zXvijQEX7oR425mZ85ntjPvYkRQG4?usp=share_link"}
 ];
 const CITIES = [
