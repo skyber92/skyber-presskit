@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#060606">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wght@500..900&family=Orbitron:wght@700&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wght@500..900&family=Orbitron:wght@700&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cover-full.jpg" fetchpriority="high">
 <script>document.documentElement.classList.add("js");</script>
 <style>
 /* ============================================================
@@ -69,7 +69,6 @@ button{font-family:inherit;color:inherit}
 main,header,footer{position:relative;z-index:1}
 .wrap{max-width:1180px;margin:0 auto}
 section{position:relative;padding-block:clamp(18px,2.6vw,36px);scroll-margin-top:70px}
-main>section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 section:first-of-type{padding-top:0}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.6vw,7.2rem);line-height:.86;margin:0 0 .16em;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance;overflow-wrap:anywhere}
 h2 .r{display:block;color:var(--red-text);text-shadow:0 0 30px rgba(232,38,27,.55),0 0 70px rgba(232,38,27,.3)}
@@ -196,7 +195,6 @@ p{margin:0 0 1.1em;max-width:60ch;color:var(--soft)}
 .portrait img{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12)}
 
 /* ---------- highlights + odometer ---------- */
-.hlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .hl{padding:24px 24px 26px;display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--red);overflow:hidden}
 .hl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
 .hl small{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-text);max-width:14ch;line-height:1.35}
@@ -405,9 +403,10 @@ p{margin:0 0 1.1em;max-width:60ch;color:var(--soft)}
 .car-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -10px rgba(0,0,0,.9);transition:transform .16s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s}
 .car-btn:hover{border-color:var(--red-text);background:rgba(232,38,27,.16)}
-.car-dots{display:flex;gap:7px;align-items:center}
-.car-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.22);cursor:pointer;transition:transform .2s,background .2s,width .3s}
-.car-dot.on{width:24px;border-radius:999px;background:linear-gradient(90deg,#ff4a3d,#ffb347);box-shadow:0 0 10px rgba(255,74,61,.7)}
+.car-dots{display:flex;gap:2px;align-items:center}
+.car-dot{position:relative;width:22px;height:22px;border-radius:0;border:0;padding:0;background:transparent;cursor:pointer;transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.car-dot::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.24);transition:width .3s,background .2s}
+.car-dot.on::after{width:24px;background:linear-gradient(90deg,#ff4a3d,#ffb347);box-shadow:0 0 10px rgba(255,74,61,.7)}
 .car-cap{display:flex;justify-content:center;align-items:baseline;gap:12px;margin-top:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center}
 .car-cap b{font-family:var(--display);font-weight:400;font-size:1.4rem;letter-spacing:.08em;color:var(--red-text);text-shadow:0 0 18px rgba(232,38,27,.6);white-space:nowrap;flex:none}
 
@@ -425,7 +424,6 @@ p{margin:0 0 1.1em;max-width:60ch;color:var(--soft)}
 .lb .pv:active,.lb .nx:active{transform:translateY(-50%) translateY(3px) scale(.955)!important}
 
 /* ---------- clublife ---------- */
-.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .city{padding:22px;border-radius:20px}
 .city.intl{border-color:rgba(255,74,61,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 34px rgba(232,38,27,.22),0 30px 60px -26px rgba(0,0,0,.9)}
 .city h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-family:var(--display);font-weight:400;font-size:2.1rem;letter-spacing:.04em;margin-bottom:14px;line-height:.95}
@@ -434,10 +432,6 @@ p{margin:0 0 1.1em;max-width:60ch;color:var(--soft)}
 .chips span{font-size:.82rem;padding:5px 10px;border:1px solid var(--line2);color:var(--soft);border-radius:8px;background:rgba(255,255,255,.025)}
 
 /* ---------- shared line-ups ---------- */
-.act-list{display:flex;flex-wrap:wrap;gap:6px 0;max-width:1000px}
-.act-list span{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,5.2vw,3.3rem);line-height:1.12;text-transform:uppercase;color:var(--soft);letter-spacing:.03em;transition:color .2s,text-shadow .2s;cursor:default}
-.act-list span:hover{color:var(--red-text);text-shadow:0 0 24px rgba(232,38,27,.6)}
-.act-list span:not(:last-child)::after{content:"/";color:var(--red);margin:0 .5em;font-weight:400}
 
 /* ---------- kinetic strip ---------- */
 .kin{overflow:hidden;padding-block:clamp(40px,7vw,90px);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));background:rgba(4,4,5,.72);border-block:1px solid var(--line);position:relative;z-index:1}
@@ -526,13 +520,6 @@ p{margin:0 0 1.1em;max-width:60ch;color:var(--soft)}
 .ill .s{fill:#060606;stroke:#333;stroke-width:1.5}
 
 /* ---------- booking ---------- */
-.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:24px 0}
-.soc{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 24px -14px rgba(0,0,0,.9);transition:transform .16s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s}
-.soc svg{width:32px;height:32px;flex:none}
-.soc strong{display:block;font-family:var(--hd);font-weight:800;font-size:1.1rem;line-height:1.05;text-transform:uppercase;letter-spacing:.04em}
-.soc small{color:var(--mute);font-family:var(--mono);font-size:.7rem;overflow-wrap:anywhere;letter-spacing:.04em}
-.soc:hover{border-color:rgba(255,74,61,.6);background:rgba(232,38,27,.09)}
 .reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:0 0 24px}
 .copy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(160deg,#121215,#08080a);border:1px solid rgba(255,255,255,.075);border-radius:14px;min-width:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .copy div{min-width:0}
@@ -560,17 +547,6 @@ footer.wrap a{color:var(--soft);border-bottom:1px solid #444;transition:color .2
 footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
 
 /* ---------- toast stack ---------- */
-.toasts{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:78;display:flex;flex-direction:column;gap:10px;width:min(330px,calc(100vw - 32px));pointer-events:none}
-.toast{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:15px;
-  background:linear-gradient(150deg,rgba(34,34,38,.86),rgba(12,12,14,.8));border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--red);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
-  box-shadow:0 22px 44px -14px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.18);
-  transform:translateX(120%) scale(.96);opacity:0;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
-.toast.in{transform:none;opacity:1}
-.toast.out{transform:translateX(50%) scale(.94);opacity:0;transition-duration:.32s}
-.toast .tdot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);margin-top:6px;flex:none;animation:bl 1.4s steps(2) infinite}
-.toast b{display:block;font-family:var(--hd);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.toast span{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--mute);margin-top:3px;line-height:1.35}
 
 /* ---------- glass shatter ---------- */
 .shatter{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
@@ -645,6 +621,7 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
   .ambient i{animation:none!important}
   .sunset-horizon{display:none}
   .tilt{will-change:auto}
+  .hero h1{animation:none!important}
   .float{animation:none!important}
   .car--cards .car-item{animation:none!important}
   .eq i{animation:none!important;height:55%}
@@ -725,9 +702,9 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
       </div>
     </div>
     <div class="cover-stack">
-      <div class="cover-back glass" aria-hidden="true"><img src="img/g-red.jpg" srcset="img/g-red-700.jpg 700w, img/g-red.jpg 1468w" sizes="(max-width:900px) 92vw, 540px" width="1468" height="1071" decoding="async" alt=""></div>
+      <div class="cover-back glass" aria-hidden="true"><img src="img/g-red.jpg" width="1468" height="1071" decoding="async" alt=""></div>
       <div class="cover glass tilt float">
-        <img src="img/cover-full.jpg" srcset="img/cover-full-700.jpg 700w, img/cover-full.jpg 1254w" sizes="(max-width:900px) 92vw, 540px" width="1254" height="1254" fetchpriority="high" decoding="async" alt="SKYBER in a black bomber jacket and sport sunglasses against a dark textured wall">
+        <img src="img/cover-full.jpg" width="1254" height="1254" fetchpriority="high" decoding="async" alt="SKYBER in a black bomber jacket and sport sunglasses against a dark textured wall">
         <div class="ov"><span class="tag">SKYBER · 2027</span></div>
       </div>
     </div>
@@ -771,7 +748,7 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
   <div class="wrap panel glass rv">
     <div class="label">Interactive booth</div>
     <h2 class="decode">Step behind <span class="r">the decks.</span></h2>
-    <div class="rv-item"><div class="xrig" id="xrig" aria-label="Interactive DJ booth with two CDJs and a mixer"></div></div>
+    <div class="rv-item"><div class="xrig" id="xrig" role="group" aria-label="Interactive DJ booth with two CDJs and a mixer"></div></div>
     <div class="rv-item"><div class="crate" id="crate"></div></div>
     <div class="rignote"><p>Your tracks, live on two CDJs and a mixer. Hit play, load tracks from the crate, ride the faders, EQs and filter, nudge the jog, drop hot cues, and press SYNC to match tempo and beats (tempo range ±16%).</p></div>
   </div>
@@ -858,7 +835,7 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
     <h2 class="decode">Where the sound <span class="r">gets made.</span></h2>
     <div class="lab rv-item">
       <div class="arr" id="arr" aria-hidden="true"></div>
-      <div class="pk" id="pk" aria-label="Playable piano. Use keys A to semicolon."></div>
+      <div class="pk" id="pk" role="group" aria-label="Playable piano. Use keys A to semicolon."></div>
       <p class="mute" style="margin:0;font-size:.85rem">Tap the keys, or play with A W S E D F T G Y H U J K O L P ; on your keyboard.</p>
     </div>
 
@@ -1379,7 +1356,7 @@ function makeCarousel(cfg){
       el.style.transform = `translate(-50%,-50%) translateX(${(d * gx).toFixed(2)}%) translateZ(${(-ad * cfg.depth).toFixed(0)}px) rotateY(${(-d * cfg.rotY).toFixed(2)}deg) scale(${(1 - ad * cfg.shrink).toFixed(3)})`;
       el.style.opacity = ad > 3.3 ? 0 : Math.max(0, 1 - ad * 0.2).toFixed(3);
       el.style.zIndex = String(300 - Math.round(ad * 20));
-      el.style.filter = ad ? (innerWidth <= 768 ? `brightness(${(1 - ad * 0.16).toFixed(2)})` : `brightness(${(1 - ad * 0.16).toFixed(2)}) blur(${Math.min(3, ad * 0.7).toFixed(2)}px)`) : "none";
+      el.style.filter = (!ad || innerWidth <= 768) ? "none" : `brightness(${(1 - ad * 0.16).toFixed(2)}) blur(${Math.min(3, ad * 0.7).toFixed(2)}px)`;
       el.style.pointerEvents = ad > 3.3 ? "none" : "auto";
       el.classList.toggle("is-center", d === 0);
       el.setAttribute("aria-current", d === 0 ? "true" : "false");
@@ -1710,9 +1687,9 @@ function ctl(el,o){let v=o.val;el.tabIndex=0;el.setAttribute("role","slider");
  set(o.val,false);return{set,get:()=>v}}
 const DK=n=>`<div class="xd" id="d${n}"><div class="xt"><b>CDJ</b><em>PIONEER DJ</em><span>PLAYER ${n}</span></div>
 <div class="xscr"><div class="s1"><span style="color:#ff6b5f">● MASTER</span><span>BAR <b class="ky"></b></span><span class="tl">-06:00</span></div>
-<div class="s2"><img class="ar" alt=""><div><b class="nm"></b><small class="gn"></small></div><div class="bp"><b>126.0</b><small class="pc">+0.0%</small></div></div><canvas class="wf" aria-hidden="true"></canvas></div>
+<div class="s2"><img class="ar" width="48" height="48" alt=""><div><b class="nm"></b><small class="gn"></small></div><div class="bp"><b>126.0</b><small class="pc">+0.0%</small></div></div><canvas class="wf" aria-hidden="true"></canvas></div>
 <div class="xhc">${[..."ABCD"].map((c,i)=>`<button type="button" class="hc" data-i="${i}" aria-label="Hot cue ${c}">${c}</button>`).join("")}<button type="button" class="sy">SYNC</button></div>
-<div class="xmid"><div class="jg" aria-label="Jog wheel: drag to nudge or search"><i class="ring"></i><div class="plt"><img class="jc" alt=""></div></div><div class="tmp"><span>TEMPO</span><div class="fd v tf" aria-label="Tempo"><i></i></div><span class="tv">±16%</span></div></div>
+<div class="xmid"><div class="jg" role="group" aria-label="Jog wheel: drag to nudge or search"><i class="ring"></i><div class="plt"><img class="jc" width="200" height="200" alt=""></div></div><div class="tmp"><span>TEMPO</span><div class="fd v tf" aria-label="Tempo"><i></i></div><span class="tv">±16%</span></div></div>
 <div class="xgo"><button type="button" class="cue">CUE</button><button type="button" class="pp">&#9654; / &#10074;&#10074;</button></div></div>`;
 const CH=c=>`<div class="ch"><b>CH ${c+1}</b>${["TRIM","HI","MID","LOW","COLOR"].map(k=>`<label>${k}</label><div class="kn" data-k="${k}" aria-label="Channel ${c+1} ${k}"></div>`).join("")}<button type="button" class="cu as">XF ${c?"B":"A"}</button><div class="fr"><div class="lv"><i></i></div><div class="fd v" aria-label="Channel ${c+1} fader"><i></i></div></div></div>`;
 $("#xrig").innerHTML=DK(1)+`<div class="xm"><div class="xt"><b>DJM-A9</b><em>PIONEER DJ</em><span>4-CH MIXER</span></div>
@@ -1785,7 +1762,7 @@ const fxl=ctl($("#fxl"),{min:0,max:1,val:.5,def:.5,cb:()=>fxApply()});
 const mst=ctl($("#mst"),{min:0,max:1,val:.8,def:.8,cb:v=>{mastv=v;if(MG)MG.gain.value=v;st("MASTER LEVEL "+Math.round(v*100)+"%")}});
 $(".fxo").onclick=e=>{initAudio();fxOn=!fxOn;e.target.classList.toggle("on",!!fxOn);fxApply();st(fxOn?"BEAT FX · ECHO ON":"BEAT FX OFF")};
 D.forEach(shows);st("TRACKS LOAD ON DEMAND · PRESS PLAY");
-function crate(){$("#crate").innerHTML=TR.map((t,i)=>`<div class="trk"><img src="${t.a}" alt="" loading="lazy"><div style="display:block"><b>${esc(t.n)}</b><br><small>${t.g} · ${t.b} BPM · ${fmt(t.dur)}</small></div><div>${[0,1].map(n=>`<button type="button" data-t="${i}" data-d="${n}" class="${D[n].tk===t?"on":""}">LOAD ${n+1}</button>`).join("")}</div></div>`).join("")}
+function crate(){$("#crate").innerHTML=TR.map((t,i)=>`<div class="trk"><img src="${t.a}" width="56" height="56" alt="" loading="lazy"><div style="display:block"><b>${esc(t.n)}</b><br><small>${t.g} · ${t.b} BPM · ${fmt(t.dur)}</small></div><div>${[0,1].map(n=>`<button type="button" data-t="${i}" data-d="${n}" class="${D[n].tk===t?"on":""}">LOAD ${n+1}</button>`).join("")}</div></div>`).join("")}
 crate();$("#crate").onclick=e=>{const b=e.target.closest("button");if(b)load(D[+b.dataset.d],+b.dataset.t)};
 function drawWF(d,p){const c=d.el.querySelector("canvas"),x=c.getContext("2d"),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight,t=d.tk;if(!w)return;
  if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);
