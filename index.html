@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#060606">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tektur:wdth,wght@75..100,500..900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <script>document.documentElement.classList.add("js");</script>
 <style>
 /* ============================================================
@@ -67,6 +69,7 @@ button{font-family:inherit;color:inherit}
 main,header,footer{position:relative;z-index:1}
 .wrap{max-width:1180px;margin:0 auto}
 section{position:relative;padding-block:clamp(18px,2.6vw,36px);scroll-margin-top:70px}
+main>section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 section:first-of-type{padding-top:0}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.6vw,7.2rem);line-height:.86;margin:0 0 .16em;text-transform:uppercase;letter-spacing:.015em;text-wrap:balance;overflow-wrap:anywhere}
 h2 .r{display:block;color:var(--red-text);text-shadow:0 0 30px rgba(232,38,27,.55),0 0 70px rgba(232,38,27,.3)}
@@ -643,6 +646,10 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
   .sunset-horizon{display:none}
   .tilt{will-change:auto}
   .float{animation:none!important}
+  .car--cards .car-item{animation:none!important}
+  .eq i{animation:none!important;height:55%}
+  .arr::after{animation:none!important;display:none}
+  .sid-vis i{animation:none!important;opacity:.25}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -718,9 +725,9 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
       </div>
     </div>
     <div class="cover-stack">
-      <div class="cover-back glass" aria-hidden="true"><img src="img/g-red.jpg" width="1468" height="1071" alt=""></div>
+      <div class="cover-back glass" aria-hidden="true"><img src="img/g-red.jpg" srcset="img/g-red-700.jpg 700w, img/g-red.jpg 1468w" sizes="(max-width:900px) 92vw, 540px" width="1468" height="1071" decoding="async" alt=""></div>
       <div class="cover glass tilt float">
-        <img src="img/cover-full.jpg" width="1254" height="1254" alt="SKYBER in a black bomber jacket and sport sunglasses against a dark textured wall">
+        <img src="img/cover-full.jpg" srcset="img/cover-full-700.jpg 700w, img/cover-full.jpg 1254w" sizes="(max-width:900px) 92vw, 540px" width="1254" height="1254" fetchpriority="high" decoding="async" alt="SKYBER in a black bomber jacket and sport sunglasses against a dark textured wall">
         <div class="ov"><span class="tag">SKYBER · 2027</span></div>
       </div>
     </div>
@@ -1330,7 +1337,7 @@ addEventListener("load", () => {
   new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? start() : stop()), {threshold: .02}).observe(hl);
   /* a short burn sweep on load so the effect announces itself once */
   setTimeout(() => {
-    if(reducedMotion || !W) return;
+    if(reducedMotion || !W || innerWidth <= 768) return;
     const t0 = performance.now(), dur = 1500, r = cv.getBoundingClientRect();
     function sweep(t){
       const p = Math.min(1, (t - t0) / dur);
@@ -1372,7 +1379,7 @@ function makeCarousel(cfg){
       el.style.transform = `translate(-50%,-50%) translateX(${(d * gx).toFixed(2)}%) translateZ(${(-ad * cfg.depth).toFixed(0)}px) rotateY(${(-d * cfg.rotY).toFixed(2)}deg) scale(${(1 - ad * cfg.shrink).toFixed(3)})`;
       el.style.opacity = ad > 3.3 ? 0 : Math.max(0, 1 - ad * 0.2).toFixed(3);
       el.style.zIndex = String(300 - Math.round(ad * 20));
-      el.style.filter = ad ? `brightness(${(1 - ad * 0.16).toFixed(2)}) blur(${Math.min(3, ad * 0.7).toFixed(2)}px)` : "none";
+      el.style.filter = ad ? (innerWidth <= 768 ? `brightness(${(1 - ad * 0.16).toFixed(2)})` : `brightness(${(1 - ad * 0.16).toFixed(2)}) blur(${Math.min(3, ad * 0.7).toFixed(2)}px)`) : "none";
       el.style.pointerEvents = ad > 3.3 ? "none" : "auto";
       el.classList.toggle("is-center", d === 0);
       el.setAttribute("aria-current", d === 0 ? "true" : "false");
@@ -1412,8 +1419,10 @@ function makeCarousel(cfg){
     if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)){ dx < 0 ? next() : prev(); }
     sx = null;
   });
+  let inView = true;
+  try { new IntersectionObserver(es => es.forEach(en => { inView = en.isIntersecting; }), {threshold: .02}).observe(root); } catch(_){}
   if(!reducedMotion && cfg.auto !== false){
-    timer = setInterval(() => { if(!paused && !document.hidden) next(); }, cfg.interval || 4400);
+    timer = setInterval(() => { if(!paused && !document.hidden && inView) next(); }, cfg.interval || 4400);
   }
   addEventListener("resize", () => { layout(); });
   cfg.api = { go, next, prev, layout, get cur(){ return cur; }, root };
@@ -1744,13 +1753,13 @@ function startSrc(d){stopSrc(d);const s=AC.createBufferSource();s.buffer=d.tk.bu
 function stopSrc(d){if(d.src){try{d.src.stop()}catch(_){}d.src.disconnect();d.src=null}}
 function rb(d){if(d.play&&AC){d.off=sec(d);d.t0=AC.currentTime}d.rt=rate(d);if(d.src)d.src.playbackRate.value=d.rt}
 function shows(d){const k=d.tk,e=d.el;e.querySelector(".nm").textContent=k.n;e.querySelector(".gn").textContent=k.g.toUpperCase();e.querySelector(".ar").src=k.a;e.querySelector(".jc").src=k.a;d.dirty=1}
-async function load(d,ti){const was=d.play;if(was){d.play=0;stopSrc(d)}d.tk=TR[ti];d.off=0;d.cp=0;d.hc=[null,null,null,null];d.el.querySelectorAll(".hc").forEach(b=>b.classList.remove("set"));d.tf.set(0);d.tempo=0;d.bend=0;d.rt=1;shows(d);crate();st(`PLAYER ${d.i+1} LOADING…`);
+async function load(d,ti){wakeBooth();const was=d.play;if(was){d.play=0;stopSrc(d)}d.tk=TR[ti];d.off=0;d.cp=0;d.hc=[null,null,null,null];d.el.querySelectorAll(".hc").forEach(b=>b.classList.remove("set"));d.tf.set(0);d.tempo=0;d.bend=0;d.rt=1;shows(d);crate();st(`PLAYER ${d.i+1} LOADING…`);
  try{await getBuf(d.tk)}catch(_){return st("AUDIO NEEDS A WEB HOST")}
  if(was){d.play=1;startSrc(d)}d.el.classList.toggle("on",!!d.play);fxApply();st(`PLAYER ${d.i+1} LOADED · ${d.tk.n.toUpperCase()}`)}
-async function toggle(d){initAudio();AC.resume();if(!d.tk.buf){st("LOADING TRACK…");try{await getBuf(d.tk)}catch(_){return st("AUDIO NEEDS A WEB HOST")}}
+async function toggle(d){initAudio();AC.resume();wakeBooth();if(!d.tk.buf){st("LOADING TRACK…");try{await getBuf(d.tk)}catch(_){return st("AUDIO NEEDS A WEB HOST")}}
  if(d.play){d.off=sec(d);d.play=0;stopSrc(d)}else{d.play=1;startSrc(d)}d.el.classList.toggle("on",!!d.play);d.dirty=1;st(d.play?`PLAYER ${d.i+1} PLAYING`:`PLAYER ${d.i+1} PAUSED`)}
-function jump(d,b){d.off=clamp(d.tk.o+b*60/d.tk.b,0,d.tk.dur-.1);if(d.play&&AC)startSrc(d);d.dirty=1}
-function sync(d){const o=D[1-d.i];d.tempo=clamp((o.tk.b*rate(o)/d.tk.b-1)*100,-16,16);d.tf.set(d.tempo,false);rb(d);
+function jump(d,b){wakeBooth();d.off=clamp(d.tk.o+b*60/d.tk.b,0,d.tk.dur-.1);if(d.play&&AC)startSrc(d);d.dirty=1}
+function sync(d){wakeBooth();const o=D[1-d.i];d.tempo=clamp((o.tk.b*rate(o)/d.tk.b-1)*100,-16,16);d.tf.set(d.tempo,false);rb(d);
  if(d.play&&o.play){let f=(pos(o)%1)-(pos(d)%1);f=((f+1.5)%1)-.5;jump(d,pos(d)+f)}
  const s=d.el.querySelector(".sy");s.classList.add("on");setTimeout(()=>s.classList.remove("on"),900);st(`PLAYER ${d.i+1} SYNCED TO PLAYER ${o.i+1}`);fxApply()}
 D.forEach(d=>{const e=d.el;
@@ -1762,7 +1771,7 @@ D.forEach(d=>{const e=d.el;
  e.querySelectorAll(".hc").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(d.hc[i]==null){d.hc[i]=pos(d);b.classList.add("set");st(`HOT CUE ${b.textContent} SET`)}else{jump(d,d.hc[i]);st(`HOT CUE ${b.textContent}`)}});
  const jg=e.querySelector(".jg");let la=null;
  jg.onpointerdown=ev=>{jg.setPointerCapture(ev.pointerId);const r=jg.getBoundingClientRect();la=Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2);ev.preventDefault()};
- jg.onpointermove=ev=>{if(la==null)return;const r=jg.getBoundingClientRect(),a=Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2);let da=a-la;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;la=a;d.ang+=da*57.3;
+ jg.onpointermove=ev=>{if(la==null)return;wakeBooth();const r=jg.getBoundingClientRect(),a=Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2);let da=a-la;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;la=a;d.ang+=da*57.3;
   if(d.play){d.bend=clamp(da*.9,-.12,.12);rb(d)}else{d.off=clamp(d.off+da*.12,0,d.tk.dur);d.dirty=1}};
  jg.onpointerup=jg.onpointercancel=()=>{la=null;d.bend=0;rb(d)};
  e.querySelectorAll(".ch");});
@@ -1784,14 +1793,17 @@ function drawWF(d,p){const c=d.el.querySelector("canvas"),x=c.getContext("2d"),r
  x.fillStyle="#e8261b";for(let b=Math.ceil(p-11);b<p+11;b++){if(b<0)continue;const px=w/2+(b-p)*ppb;x.fillRect(px,0,b%4?1:2,b%4?h*.22:h*.5)}
  x.fillStyle="#fff";x.fillRect(w/2-1,0,2,h)}
 const lvl=(an,buf)=>{an.getByteTimeDomainData(buf);let s=0;for(const v of buf)s+=(v-128)**2;return clamp(Math.sqrt(s/buf.length)/128*3.2,0,1)};
-let lt=performance.now(),mb=new Uint8Array(512);
-(function loop(n){const dt=(n-lt)/1000;lt=n;
+let lt=performance.now(),mb=new Uint8Array(512),loopOn=false;
+function boothLoop(n){const dt=Math.min(.12,Math.max(0,(n-lt)/1000));lt=n;
  D.forEach(d=>{const e=d.el,p=pos(d),sc=sec(d),L=d.tk.dur;if(d.play&&sc>=L){toggle(d);d.off=0;d.dirty=1}
   if(d.play){d.ang+=dt*200;d.dirty=1}
   e.querySelector(".plt").style.transform=`rotate(${d.ang}deg)`;
   if(d.dirty){e.querySelector(".tl").textContent="-"+fmt(Math.max(0,(L-sc)/d.rt));e.querySelector(".ky").textContent=Math.max(1,Math.floor(p/4)+1);e.querySelector(".bp b").textContent=bpm(d).toFixed(1);e.querySelector(".pc").textContent=(d.tempo>=0?"+":"")+d.tempo.toFixed(1)+"%";drawWF(d,p);d.dirty=d.play||d.bend?1:0}});
- if(AC){D.forEach((d,i)=>{chEls[i].querySelector(".lv i").style.height=(d.play?lvl(d.an,d.buf)*100:0)+"%"});const m=lvl(AN,mb)*100;$("#mL").style.width=m+"%";$("#mR").style.width=Math.max(0,m-4)+"%"}
- requestAnimationFrame(loop)})(lt);
+ if(AC&&D.some(d=>d.play)){D.forEach((d,i)=>{chEls[i].querySelector(".lv i").style.height=(d.play?lvl(d.an,d.buf)*100:0)+"%"});const m=lvl(AN,mb)*100;$("#mL").style.width=m+"%";$("#mR").style.width=Math.max(0,m-4)+"%"}
+ if(D.some(d=>d.play||d.bend||d.dirty)){requestAnimationFrame(boothLoop)}else{loopOn=false}}
+function wakeBooth(){if(loopOn)return;loopOn=true;lt=performance.now();requestAnimationFrame(boothLoop)}
+wakeBooth();
+setInterval(()=>{if(!loopOn&&D.some(d=>d.play||d.bend||d.dirty))wakeBooth()},320);
 addEventListener("resize",()=>D.forEach(d=>d.dirty=1));
 
 /* studio: playable piano + arrangement */
