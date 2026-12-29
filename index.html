@@ -688,7 +688,6 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="sunset-progress" aria-hidden="true"><i id="sunsetFill"></i><b id="sunsetSun"></b></div>
 <div class="sunset-horizon" id="sunsetHorizon" aria-hidden="true"></div>
-<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <header class="bar">
   <div class="wrap">
@@ -1459,6 +1458,9 @@ function buildCarousels(){
   actsStage.innerHTML = ACTS.map((a, i) => `<div class="car-item act-card glass" data-i="${i}" style="--fd:${7 + (i % 3) * 1.2}s;--fdel:-${(i % 4) * 1.9}s"><span class="act-n">${String(i + 1).padStart(2, "0")} / ${String(ACTS.length).padStart(2, "0")}</span><span class="act-name">${esc(a)}</span><span class="act-sub">Shared line-up</span></div>`).join("");
 
   socStage.innerHTML = SOCIALS.map((s, i) => `<a class="car-item soc-card glass" data-i="${i}" href="${s.u}" target="_blank" rel="noopener" style="--fd:${7.4 + (i % 3) * 1.1}s;--fdel:-${(i % 4) * 1.6}s">${svg(s.i)}<span><strong>${s.n}</strong><small>${esc(s.h)}</small></span></a>`).join("");
+
+  const galStage = $("#carStage");
+  if(galStage) galStage.innerHTML = GAL.map((g, i) => `<button type="button" class="car-item" data-i="${i}" aria-label="Open photo ${i + 1} of ${GAL.length}: ${esc(g.a)}"><img src="${g.s}" width="${g.w}" height="${g.h}" style="--pos:${g.p}" alt="${esc(g.a)}" loading="lazy" draggable="false"></button>`).join("");
 
   makeCarousel({ rootId: "carHighlights", gapX: 80, depth: 210, rotY: 26, shrink: 0.04, interval: 4200, caption: i => ["Career highlight 01 · Live", "Career highlight 02 · Releases", "Career highlight 03 · UGR"][i] });
   makeCarousel({ rootId: "carLive",       gapX: 80, depth: 210, rotY: 24, shrink: 0.04,  interval: 4600, caption: i => CITIES[i].c + " · " + CITIES[i].k + " · " + CITIES[i].v.length + " venue" + (CITIES[i].v.length > 1 ? "s" : "") });
