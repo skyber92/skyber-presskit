@@ -345,6 +345,19 @@ p{margin:0 0 1.1em;max-width:60ch;color:var(--soft)}
 .mixwrap .scw{width:100%;margin:0}
 @media(max-width:760px){.mixwrap{grid-template-columns:minmax(0,1fr)}.mixart{max-width:190px;margin:0 auto}}
 
+
+/* ---------- SoundCloud click-to-load facade ---------- */
+.sc-load{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:300px;padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:14px;cursor:pointer;text-align:left;color:#fff;position:relative;z-index:1;
+  background:radial-gradient(80% 100% at 50% 0%,rgba(232,38,27,.18),transparent 70%),#08080a;transition:border-color .2s,transform .16s cubic-bezier(.34,1.56,.64,1)}
+.sc-load:hover{border-color:var(--red-text)}
+.sc-load:active{transform:translateY(3px) scale(.985)}
+.sc-load .sc-play{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(120deg,#e8261b,#ff5a3d);box-shadow:0 0 30px rgba(232,38,27,.55)}
+.sc-load .sc-play svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.sc-load .sc-txt b{display:block;font-family:var(--display);font-weight:400;font-size:1.8rem;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.sc-load .sc-txt small{display:block;margin-top:6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sc-frame{display:none;width:100%;border:0;border-radius:14px;position:relative;z-index:1}
+.sc-frame.on{display:block}
+
 /* ---------- 3D carousel gallery ---------- */
 .car{position:relative;margin-top:6px}
 .car-stage{position:relative;height:clamp(360px,54vw,600px);perspective:1600px;transform-style:preserve-3d;touch-action:pan-y}
@@ -624,6 +637,13 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
   .toast.in{transform:none}
   .toast.out{transform:translateY(40%) scale(.94)}
 }
+@media(max-width:768px){
+  .glass,.panel,.car--cards .car-item,.copy,.bk,.tt,.scw,.mb,.lab,.xrig,.soc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .ambient i{animation:none!important}
+  .sunset-horizon{display:none}
+  .tilt{will-change:auto}
+  .float{animation:none!important}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
@@ -768,7 +788,8 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
     <div class="mixart glass tilt float rv-item"><img src="img/mix-art.jpg" width="1000" height="1000" alt="Sky Frequency Vol. 5 artwork" loading="lazy"></div>
     <div class="scw rv-item">
       <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <iframe title="SoundCloud player: Sky Frequency Vol. 5" width="100%" height="300" scrolling="no" frameborder="0" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/aakash-singh/sky-frequency-vol-5&color=%23e8261b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+      <button type="button" class="sc-load" id="scLoad" aria-label="Load SoundCloud player"><span class="sc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="sc-txt"><b>Sky Frequency Vol. 5</b><small>Tap to load the SoundCloud player</small></span></button>
+      <iframe class="sc-frame" id="scFrame" title="SoundCloud player: Sky Frequency Vol. 5" width="100%" height="300" scrolling="no" frameborder="0" allow="autoplay" loading="lazy" data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/aakash-singh/sky-frequency-vol-5&color=%23e8261b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
     </div>
     </div>
     <a class="mx-l rv-item" href="https://soundcloud.com/aakash-singh/sky-frequency-vol-5" target="_blank" rel="noopener">Open on SoundCloud</a>
@@ -950,13 +971,24 @@ footer.wrap a:hover{color:#fff;border-color:var(--red-text)}
   <button class="nx" type="button" aria-label="Next photo">&rsaquo;</button>
 </div>
 
-<script src="audio-data.js"></script>
 <script>
 /* =====================================================================
    SKYBER — Press Kit v9 · interactions
    ===================================================================== */
 const AU = window.SKYBER_AUDIO || {};
-const srcOf = p => AU[p] || p;
+const srcOf = p => (window.SKYBER_AUDIO && window.SKYBER_AUDIO[p]) || p;
+let _audioDataPromise = null;
+function loadAudioData(){
+  if(window.SKYBER_AUDIO) return Promise.resolve(window.SKYBER_AUDIO);
+  if(!_audioDataPromise) _audioDataPromise = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "audio-data.js";
+    s.onload = () => res(window.SKYBER_AUDIO || {});
+    s.onerror = () => rej(new Error("audio-data.js unavailable"));
+    document.head.appendChild(s);
+  });
+  return _audioDataPromise;
+}
 const $ = s => document.querySelector(s);
 const svg = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1083,7 +1115,7 @@ function prepOdo(el){
 }
 document.querySelectorAll(".odo").forEach(prepOdo);
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>/[]{}=+*!?";
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 function prepDecode(el){
   if(el._prepped) return;
   el._prepped = true;
@@ -1108,8 +1140,9 @@ function runDecode(el){
   const chars = el._chars || [];
   if(!chars.length) return;
   if(reducedMotion){ chars.forEach(c => { c.textContent = c.dataset.c; c.classList.remove("dec"); }); return; }
+  const pool = [...new Set(chars.map(c => c.dataset.c.toUpperCase()).filter(ch => /[A-Z0-9]/.test(ch)))].join("") || GLYPHS;
   const t0 = performance.now();
-  const stagger = 24, settle = 520;
+  const stagger = 14, settle = 360;
   const total = (chars.length - 1) * stagger + settle + 140;
   let last = -999;
   function frame(t){
@@ -1122,7 +1155,7 @@ function runDecode(el){
       last = e;
       chars.forEach((c,i) => {
         if(e < i * stagger + settle){
-          c.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+          c.textContent = pool[(Math.random() * pool.length) | 0];
           c.classList.add("dec");
         } else if(c.classList.contains("dec")){
           c.textContent = c.dataset.c;
@@ -1558,6 +1591,18 @@ document.addEventListener("click", e => {
   /* external links keep their target="_blank" default: the new tab opens and the shatter plays here */
 });
 
+/* ---------------- SoundCloud click-to-load ---------------- */
+(function scFacade(){
+  const b = $("#scLoad"), f = $("#scFrame");
+  if(!b || !f) return;
+  b.addEventListener("click", () => {
+    if(f.getAttribute("src")) return;
+    f.src = f.dataset.src;
+    f.classList.add("on");
+    b.remove();
+  });
+})();
+
 /* ---------------- button press ripple ---------------- */
 document.addEventListener("pointerdown", e => {
   const el = e.target.closest(".btn,button,.soc,.plat,.nav a,.brand,.mx-l,.car-dot");
@@ -1663,7 +1708,7 @@ $("#xrig").innerHTML=DK(1)+`<div class="xm"><div class="xt"><b>DJM-A9</b><em>PIO
 <div class="fxb"><button type="button" class="fxo">ECHO</button><span>FX</span><div class="kn" id="fxl" aria-label="FX level"></div><span>MASTER</span><div class="kn" id="mst" aria-label="Master level"></div><div class="mm"><i><b id="mL"></b></i><i><b id="mR"></b></i></div></div>
 <div class="chs">${[0,1].map(CH).join("")}</div>
 <div class="xfs"><small>CROSSFADER</small><div class="fd h" id="xfd" aria-label="Crossfader"><i></i></div></div>
-<div class="st" id="st" aria-live="polite">LOADING TRACKS…</div></div>`+DK(2);
+<div class="st" id="st" aria-live="polite">PRESS PLAY · TRACKS LOAD ON DEMAND</div></div>`+DK(2);
 const st=t=>$("#st").textContent=t;
 let AC,MG,AN,DL,FB,WT,fxOn=0,xf=.5,mastv=.8;
 const D=[0,1].map(i=>({i,el:$("#d"+(i+1)),tk:TR[i],tempo:0,play:0,step:0,next:0,cp:0,hc:[null,null,null,null],bend:0,ang:0,dirty:1,as:i?"B":"A",off:0,t0:0,src:null,rt:1,p:{TRIM:0,HI:0,MID:0,LOW:0,COLOR:0,vol:.85}}));
@@ -1685,8 +1730,14 @@ function ap(d){if(!AC)return;const p=d.p,db=v=>v<0?v*26:v*6;d.in.gain.value=2**p
  const c=p.COLOR;d.cf.type=c<0?"lowpass":"highpass";d.cf.frequency.value=c<0?200*110**(1+c):20*110**c;d.vol.gain.value=p.vol**1.5;
  d.xg.gain.value=d.as=="T"?1:d.as=="B"?Math.min(1,2*xf):Math.min(1,2*(1-xf))}
 function fxApply(){if(!AC)return;DL.delayTime.value=Math.min(1.9,60/bpm(D[0])*.75);WT.gain.value=fxOn?fxl.get()*.7:0}
-function getBuf(t){return t.p||(t.p=(async()=>{const r=t.u.startsWith("data:")?Uint8Array.from(atob(t.u.split(",")[1]),c=>c.charCodeAt(0)).buffer:await(await fetch(t.u)).arrayBuffer();const b=await AC.decodeAudioData(r),c=b.getChannelData(0),n=Math.floor(b.duration*20),w=Math.floor(b.sampleRate/20),pk=new Float32Array(n);let mx=0;
- for(let i=0;i<n;i++){let m=0;for(let j=i*w;j<(i+1)*w&&j<c.length;j+=4)m=Math.max(m,Math.abs(c[j]));pk[i]=m;mx=Math.max(mx,m)}t.pk=pk.map(v=>(v/mx)**.7);t.buf=b;return b})())}
+function getBuf(t){return t.p||(t.p=(async()=>{
+ if(!AC)initAudio();
+ let b=null;
+ try{const r=await fetch(t.u);if(!r.ok)throw new Error("http "+r.status);b=await AC.decodeAudioData(await r.arrayBuffer())}
+ catch(_){const AUd=await loadAudioData();const d=AUd[t.u];if(!d)throw new Error("no audio");const bin=atob(d.split(",")[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);b=await AC.decodeAudioData(u8.buffer)}
+ const c=b.getChannelData(0),n=Math.floor(b.duration*20),w=Math.floor(b.sampleRate/20),pk=new Float32Array(n);let mx=0;
+ for(let i=0;i<n;i++){let m=0;for(let j=i*w;j<(i+1)*w&&j<c.length;j+=4)m=Math.max(m,Math.abs(c[j]));pk[i]=m;mx=Math.max(mx,m)}t.pk=pk.map(v=>(v/mx)**.7);t.buf=b;return b
+})())}
 function startSrc(d){stopSrc(d);const s=AC.createBufferSource();s.buffer=d.tk.buf;s.connect(d.in);d.rt=rate(d);s.playbackRate.value=d.rt;d.t0=AC.currentTime;s.start(0,clamp(d.off,0,d.tk.dur-.05));d.src=s}
 function stopSrc(d){if(d.src){try{d.src.stop()}catch(_){}d.src.disconnect();d.src=null}}
 function rb(d){if(d.play&&AC){d.off=sec(d);d.t0=AC.currentTime}d.rt=rate(d);if(d.src)d.src.playbackRate.value=d.rt}
@@ -1694,7 +1745,7 @@ function shows(d){const k=d.tk,e=d.el;e.querySelector(".nm").textContent=k.n;e.q
 async function load(d,ti){const was=d.play;if(was){d.play=0;stopSrc(d)}d.tk=TR[ti];d.off=0;d.cp=0;d.hc=[null,null,null,null];d.el.querySelectorAll(".hc").forEach(b=>b.classList.remove("set"));d.tf.set(0);d.tempo=0;d.bend=0;d.rt=1;shows(d);crate();st(`PLAYER ${d.i+1} LOADING…`);
  try{await getBuf(d.tk)}catch(_){return st("AUDIO NEEDS A WEB HOST")}
  if(was){d.play=1;startSrc(d)}d.el.classList.toggle("on",!!d.play);fxApply();st(`PLAYER ${d.i+1} LOADED · ${d.tk.n.toUpperCase()}`)}
-async function toggle(d){AC.resume();if(!d.tk.buf){st("LOADING TRACK…");try{await getBuf(d.tk)}catch(_){return st("AUDIO NEEDS A WEB HOST")}}
+async function toggle(d){initAudio();AC.resume();if(!d.tk.buf){st("LOADING TRACK…");try{await getBuf(d.tk)}catch(_){return st("AUDIO NEEDS A WEB HOST")}}
  if(d.play){d.off=sec(d);d.play=0;stopSrc(d)}else{d.play=1;startSrc(d)}d.el.classList.toggle("on",!!d.play);d.dirty=1;st(d.play?`PLAYER ${d.i+1} PLAYING`:`PLAYER ${d.i+1} PAUSED`)}
 function jump(d,b){d.off=clamp(d.tk.o+b*60/d.tk.b,0,d.tk.dur-.1);if(d.play&&AC)startSrc(d);d.dirty=1}
 function sync(d){const o=D[1-d.i];d.tempo=clamp((o.tk.b*rate(o)/d.tk.b-1)*100,-16,16);d.tf.set(d.tempo,false);rb(d);
@@ -1722,7 +1773,7 @@ ctl($("#xfd"),{min:0,max:1,val:.5,def:.5,fd:1,h:1,cb:v=>{xf=v;D.forEach(ap)}});
 const fxl=ctl($("#fxl"),{min:0,max:1,val:.5,def:.5,cb:()=>fxApply()});
 const mst=ctl($("#mst"),{min:0,max:1,val:.8,def:.8,cb:v=>{mastv=v;if(MG)MG.gain.value=v;st("MASTER LEVEL "+Math.round(v*100)+"%")}});
 $(".fxo").onclick=e=>{initAudio();fxOn=!fxOn;e.target.classList.toggle("on",!!fxOn);fxApply();st(fxOn?"BEAT FX · ECHO ON":"BEAT FX OFF")};
-D.forEach(shows);initAudio();D.forEach(d=>getBuf(d.tk).then(()=>{d.dirty=1;st("TRACKS LOADED · PRESS PLAY")}).catch(()=>st("AUDIO NEEDS A WEB HOST")));
+D.forEach(shows);st("TRACKS LOAD ON DEMAND · PRESS PLAY");
 function crate(){$("#crate").innerHTML=TR.map((t,i)=>`<div class="trk"><img src="${t.a}" alt="" loading="lazy"><div style="display:block"><b>${esc(t.n)}</b><br><small>${t.g} · ${t.b} BPM · ${fmt(t.dur)}</small></div><div>${[0,1].map(n=>`<button type="button" data-t="${i}" data-d="${n}" class="${D[n].tk===t?"on":""}">LOAD ${n+1}</button>`).join("")}</div></div>`).join("")}
 crate();$("#crate").onclick=e=>{const b=e.target.closest("button");if(b)load(D[+b.dataset.d],+b.dataset.t)};
 function drawWF(d,p){const c=d.el.querySelector("canvas"),x=c.getContext("2d"),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight,t=d.tk;if(!w)return;
@@ -1793,7 +1844,7 @@ addEventListener("resize",()=>D.forEach(d=>d.dirty=1));
   const size=()=>decks.forEach(d=>d.style.setProperty("--tt-h",d.querySelector(".vn").offsetHeight+"px"));
   size();addEventListener("resize",size);addEventListener("load",size);
   decks.forEach(d=>{
-    const tr=T[+d.dataset.i],a=new Audio();a.preload="metadata";a.src=tr.au;
+    const tr=T[+d.dataset.i],a=new Audio();a.preload="none";a.src=tr.au;
     const btn=d.querySelector(".tt-b"),bar=d.querySelector(".tt-bar"),fill=bar.firstElementChild,tm=d.querySelector(".tt-t");
     const dur=()=>isFinite(a.duration)&&a.duration?a.duration:tr.d;
     const paint=()=>{const f=a.currentTime/dur();fill.style.width=(f*100)+"%";bar.setAttribute("aria-valuenow",Math.round(f*100));tm.textContent=fmt(a.currentTime)+" / "+fmt(dur())};
